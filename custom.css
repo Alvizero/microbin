@@ -1,0 +1,507 @@
+/* MicroBin – tema "editor scuro con sidebar"
+   Solo CSS: nessuna funzionalità aggiunta o rimossa.
+   Caricato dopo water.css, quindi le variabili si sovrascrivono qui. */
+
+/* ---------- palette & variabili water.css ---------- */
+html:root {
+  --mb-bg: #0e1217;
+  --mb-bar: #0f141a;
+  --mb-side: #11161d;
+  --mb-field: #151b23;
+  --mb-line: #1c242e;
+  --mb-line-strong: #2a3441;
+  --mb-text: #d6dde6;
+  --mb-bright: #f2f5f8;
+  --mb-muted: #7d8896;
+  --mb-faint: #4d5866;
+  --mb-accent: #6cbcf7;
+  --mb-accent-hover: #8dcdfa;
+  --mb-accent-ink: #08121c;
+  --mb-sel: #1b2a3b;
+  --mb-sidebar-w: 320px;
+  --mb-bar-h: 48px;
+  --mb-mono: ui-monospace, "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --background-body: var(--mb-bg);
+  --background: var(--mb-field);
+  --background-alt: var(--mb-side);
+  --selection: #1f3a57;
+  --text-main: var(--mb-text);
+  --text-bright: var(--mb-bright);
+  --text-muted: var(--mb-muted);
+  --links: var(--mb-accent);
+  --focus: rgba(108, 188, 247, .45);
+  --border: var(--mb-line-strong);
+  --code: var(--mb-text);
+  --animation-duration: .12s;
+  --button-base: var(--mb-accent);
+  --button-hover: var(--mb-accent-hover);
+  --form-placeholder: #5a6572;
+  --form-text: var(--mb-text);
+  --variable: var(--mb-accent);
+  --highlight: #f2c14e;
+  --scrollbar-thumb: #2a3441;
+  --scrollbar-thumb-hover: #3a4656;
+  color-scheme: dark;
+}
+
+html { background: var(--mb-bg); }
+
+/* ---------- base ---------- */
+body {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 24px !important;
+  min-height: 100vh;
+  font-family: var(--mb-mono) !important;
+  font-size: 13.5px !important;
+  line-height: 1.6 !important;
+  color: var(--mb-text);
+  background: var(--mb-bg);
+}
+
+body > br { display: none; }
+
+a { color: var(--mb-accent); text-decoration: none; }
+a:hover { color: var(--mb-accent-hover); text-decoration: underline; }
+
+::selection { background: var(--mb-sel); color: var(--mb-bright); }
+
+h3, h4 {
+  margin: 28px 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mb-bright);
+  letter-spacing: 0;
+}
+
+sup { font-size: 10px; top: -0.4em; }
+sup a { color: var(--mb-faint); }
+sup a:hover { color: var(--mb-accent); }
+
+* { scrollbar-width: thin; scrollbar-color: #2a3441 transparent; }
+
+/* ---------- barra in alto ---------- */
+#nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: var(--mb-bar-h);
+  margin: 0 -24px !important;
+  padding: 0 24px;
+  background: var(--mb-bar);
+  border-bottom: 1px solid var(--mb-line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+#nav b { margin: 0 8px 0 0 !important; display: flex; align-items: center; }
+#nav b a { display: flex; }
+#nav img {
+  width: auto !important;
+  height: 22px;
+  margin: 0 !important;
+}
+#nav > a {
+  margin: 0 !important;
+  padding: 4px 10px;
+  border-radius: 5px;
+  color: var(--mb-muted);
+  font-size: 12.5px;
+  text-transform: lowercase;
+}
+#nav > a:hover {
+  color: var(--mb-bright);
+  background: var(--mb-field);
+  text-decoration: none;
+}
+
+/* ---------- form generici ---------- */
+label {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--mb-muted);
+  text-transform: lowercase;
+  letter-spacing: .04em;
+}
+
+input, select, textarea, button {
+  font-family: var(--mb-mono);
+  font-size: 13px;
+}
+
+input[type="text"], input[type="password"], input:not([type]), select, textarea {
+  color: var(--mb-text);
+  background-color: var(--mb-field);
+  border: 1px solid transparent;
+  border-radius: 5px;
+  box-shadow: none;
+  transition: border-color .12s, background-color .12s;
+}
+input::placeholder, textarea::placeholder { color: #5a6572; opacity: 1; }
+
+input:focus, select:focus, textarea:focus, button:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: var(--mb-accent) !important;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 0 34px 0 12px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%237d8896' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 12px) 50%;
+  background-size: 12px;
+  cursor: pointer;
+}
+select option, select optgroup { background: var(--mb-field); color: var(--mb-text); }
+
+/* bottone primario (azzurro) */
+button, input[type="submit"], input[type="button"] {
+  font-weight: 600;
+  color: var(--mb-accent-ink);
+  background-color: var(--mb-accent);
+  border: 0;
+  border-radius: 6px;
+  padding: 0 18px;
+  height: 40px;
+  cursor: pointer;
+  transition: background-color .12s;
+}
+button:hover, input[type="submit"]:hover, input[type="button"]:hover {
+  background-color: var(--mb-accent-hover);
+}
+button:disabled, input[type="submit"]:disabled { opacity: .55; cursor: default; }
+
+/* bottoni secondari (piccoli, contornati) */
+button.small-button, button.download-button, button.copy-url-button,
+button.copy-button, .copy-button, .copy-url-button {
+  height: auto;
+  padding: 5px 12px !important;
+  margin-left: 0;
+  font-size: 12px !important;
+  font-weight: 400;
+  color: var(--mb-text);
+  background: transparent;
+  border: 1px solid var(--mb-line-strong);
+  border-radius: 6px;
+}
+button.small-button:hover, button.download-button:hover, button.copy-url-button:hover,
+button.copy-button:hover, .copy-button:hover, .copy-url-button:hover {
+  background: var(--mb-field);
+  color: var(--mb-bright);
+}
+
+/* ================= PAGINA "NEW" =================
+   Editor a sinistra, impostazioni + Save nella sidebar a destra. */
+form#pasta-form {
+  --sb: var(--mb-sidebar-w);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--sb);
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "editor settings"
+    "editor ."
+    "editor buttons";
+  margin: 0 -24px;
+  min-height: calc(100vh - var(--mb-bar-h) - 1px);
+  min-height: calc(100dvh - var(--mb-bar-h) - 1px);
+  background: linear-gradient(to right,
+    var(--mb-bg) calc(100% - var(--sb) - 1px),
+    var(--mb-line) calc(100% - var(--sb) - 1px) calc(100% - var(--sb)),
+    var(--mb-side) calc(100% - var(--sb)));
+}
+form#pasta-form br { display: none; }
+
+/* "Content": resta per i lettori di schermo, non occupa spazio */
+form#pasta-form > label {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+form#pasta-form > textarea#content-input {
+  grid-area: editor;
+  width: 100% !important;
+  height: 100%;
+  min-height: 240px !important;
+  margin: 0 !important;
+  padding: 20px 28px;
+  font-family: var(--mb-mono) !important;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--mb-text);
+  background: transparent;
+  border: 0 !important;
+  border-radius: 0;
+  resize: none;
+}
+
+form#pasta-form #settings {
+  grid-area: settings;
+  display: flex !important;
+  flex-direction: column;
+  gap: 18px !important;
+  grid-template-rows: none !important;
+  grid-template-columns: none !important;
+  margin: 0 !important;
+  padding: 24px 24px 8px;
+}
+form#pasta-form #settings > div { width: 100%; }
+form#pasta-form #settings select,
+form#pasta-form #settings input {
+  display: block;
+  width: 100% !important;
+  height: 40px !important;
+  margin: 0;
+}
+form#pasta-form #settings input { padding: 0 12px; }
+
+form#pasta-form #buttons {
+  grid-area: buttons;
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px !important;
+  grid-template-columns: none !important;
+  padding: 16px 24px 24px;
+  border-top: 1px solid var(--mb-line);
+}
+form#pasta-form #buttons > div { display: flex; width: 100%; margin: 0; }
+form#pasta-form #buttons > div:not(:has(*)) { display: none; }
+form#pasta-form #buttons > div > input { margin: 0; }
+
+form#pasta-form #attach-file-button-label {
+  display: block;
+  margin: 0;
+  padding: 11px 14px;
+  width: 100%;
+  font-size: 12px;
+  color: var(--mb-muted);
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0;
+  border: 1px dashed var(--mb-line-strong);
+  border-radius: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: border-color .12s, color .12s;
+}
+form#pasta-form #attach-file-button-label:hover {
+  color: var(--mb-accent);
+  border-color: var(--mb-accent);
+}
+form#pasta-form #attach-file-button { color: inherit; }
+form#pasta-form #attach-file-button:hover { text-decoration: none; }
+
+form#pasta-form #submit-button {
+  width: 100% !important;
+  height: 44px;
+  font-size: 14px;
+  color: var(--mb-accent-ink) !important;
+  background-color: var(--mb-accent) !important;
+  text-transform: lowercase;
+}
+form#pasta-form #submit-button:hover { background-color: var(--mb-accent-hover) !important; }
+form#pasta-form #submit-button:disabled { background-color: var(--mb-accent) !important; }
+
+/* ================= PAGINA "EDIT" ================= */
+form[action^="/submit_edit"] {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 0 40px;
+}
+form[action^="/submit_edit"] br { display: none; }
+form[action^="/submit_edit"] h4 { margin: 0 0 18px; }
+form[action^="/submit_edit"] textarea {
+  display: block;
+  width: 100% !important;
+  min-height: 55vh !important;
+  padding: 16px 18px;
+  font-family: var(--mb-mono) !important;
+  font-size: 14px;
+  line-height: 1.7;
+  background: var(--mb-side);
+  border: 1px solid var(--mb-line);
+  resize: vertical;
+}
+form[action^="/submit_edit"] > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 18px;
+}
+form[action^="/submit_edit"] > div > div {
+  float: none !important;
+  height: auto !important;
+}
+form[action^="/submit_edit"] input[type="password"] {
+  width: 220px !important;
+  height: 40px !important;
+  padding: 0 12px;
+}
+form[action^="/submit_edit"] input[type="submit"] { min-width: 140px; }
+
+/* ================= PAGINA PASSWORD ("Okay") ================= */
+#auth-form {
+  width: calc(100% - 8px) !important;
+  max-width: 420px;
+  margin: 72px auto !important;
+  padding: 24px !important;
+  background: var(--mb-side) !important;
+  border: 1px solid var(--mb-line);
+  border-radius: 8px !important;
+}
+#auth-form br { display: none; }
+#auth-form b { display: block; margin-bottom: 10px; color: var(--mb-bright); }
+#auth-form label { text-transform: none; letter-spacing: 0; font-size: 12.5px; line-height: 1.6; margin-bottom: 14px; }
+#auth-form input { display: block; width: 100%; height: 40px; padding: 0 12px; margin: 0 0 12px; }
+#auth-form button { width: 100%; height: 42px; margin: 0; }
+
+/* ================= PAGINA DI VISUALIZZAZIONE ================= */
+body > div[style*="float: left"],
+body > div[style*="float: right"] {
+  margin-top: 20px;
+  gap: 8px;
+}
+body > div[style*="float: left"] {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+body > div[style*="float: left"] a,
+body > div[style*="float: right"] a {
+  display: inline-block;
+  margin: 0 !important;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: var(--mb-muted);
+  border: 1px solid var(--mb-line);
+  border-radius: 6px;
+}
+body > div[style*="float: left"] a:hover,
+body > div[style*="float: right"] a:hover {
+  color: var(--mb-bright);
+  background: var(--mb-field);
+  border-color: var(--mb-line-strong);
+  text-decoration: none;
+}
+body > div[style*="float: right"] i { font-style: normal; }
+
+.code-container {
+  clear: both;
+  margin-top: 16px;
+  background: var(--mb-side);
+  border: 1px solid var(--mb-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.code-container pre {
+  margin: 0;
+  padding: 16px 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow-x: auto;
+}
+.code-container pre code#code {
+  display: block;
+  padding: 0 !important;
+  background: transparent !important;
+  color: var(--mb-text);
+  font-family: var(--mb-mono);
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 2rem;
+}
+
+/* righe con numeri, stile gutter dell'editor */
+code-line {
+  display: block !important;
+  float: none !important;
+  clear: none !important;
+  position: relative;
+  min-height: 1.7em;
+  padding: 0 24px 0 4.6rem;
+  text-align: left !important;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+code-line::before {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 3.4rem !important;
+  margin: 0 !important;
+  padding: 0 14px 0 0;
+  text-align: right !important;
+  color: var(--mb-faint) !important;
+  border-right: 1px solid var(--mb-line) !important;
+  height: 100%;
+}
+
+#embed, #decryption {
+  background-color: var(--mb-side) !important;
+  border: 1px solid var(--mb-line);
+  border-radius: 8px;
+}
+.file-card { background: var(--mb-side); border: 1px solid var(--mb-line); }
+
+body > div > p[style*="small"], body > p { color: var(--mb-faint); }
+body > div > p[style*="small"] { margin-top: 14px; }
+
+/* ================= PAGINA "LIST" ================= */
+table { width: 100%; border-collapse: collapse; margin: 0 0 8px; }
+thead { border-bottom: 1px solid var(--mb-line-strong); }
+th {
+  padding: 10px 12px;
+  font-size: 11px;
+  font-weight: 400;
+  text-align: left;
+  color: var(--mb-muted);
+  text-transform: lowercase;
+  letter-spacing: .04em;
+}
+td { padding: 10px 12px; border-bottom: 1px solid var(--mb-line); }
+tbody tr:nth-child(even), tbody tr:nth-child(odd) { background: transparent; }
+tbody tr:hover { background: var(--mb-side); }
+
+/* ---------- footer ---------- */
+body > p { color: var(--mb-faint) !important; }
+
+/* ---------- mobile ---------- */
+@media (max-width: 860px) {
+  body { padding: 0 16px !important; }
+  #nav { margin: 0 -16px !important; padding: 0 16px; }
+
+  form#pasta-form {
+    margin: 0 -16px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    grid-template-areas: "settings" "editor" "buttons";
+    min-height: 0;
+    background: var(--mb-bg);
+  }
+  form#pasta-form #settings {
+    background: var(--mb-side);
+    border-bottom: 1px solid var(--mb-line);
+    padding: 20px 16px;
+  }
+  form#pasta-form > textarea#content-input { min-height: 45vh !important; padding: 16px; }
+  form#pasta-form #buttons { background: var(--mb-side); padding: 16px; }
+  form[action^="/submit_edit"] > div { flex-direction: column; align-items: stretch; }
+  form[action^="/submit_edit"] input[type="password"] { width: 100% !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
